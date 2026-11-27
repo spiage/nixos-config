@@ -154,7 +154,7 @@
     dive
     podman-compose
     distrobox
-    ollama
+    # ollama — пакет предоставляет services.ollama (с nvml-фиксом), дубль убран
     # (pkgs.gpufetch.override { cudaSupport = true; })
     nvtopPackages.nvidia
     gwe
