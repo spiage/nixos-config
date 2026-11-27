@@ -42,6 +42,8 @@ let
   vmHosts = [
     "192.168.1.111 gitlab-01 gitlab-01.${homeDomain}"
     "192.168.1.110 grafana-01 grafana-01.${homeDomain}"
+    "192.168.1.113 platform-01 platform-01.${homeDomain}"
+    "192.168.1.114 pg-01 pg-01.${homeDomain}"
   ];
 
 in

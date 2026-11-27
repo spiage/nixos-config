@@ -242,6 +242,7 @@
       #     HIP_VISIBLE_DEVICES = "0,1";
       #     OLLAMA_LLM_LIBRARY = "cpu";
       OLLAMA_HOST = "http://192.168.1.201:11434";
+      OLLAMA_KEEP_ALIVE = "30m";
     };
     host = "192.168.1.201";
     openFirewall = true;
@@ -260,5 +261,21 @@
     };
     host = "192.168.1.201";
     openFirewall = true;
+  };
+
+  # sudo без пароля для spiage (автоматизация)
+  security.sudo.extraRules = [{
+    users = [ "spiage" ];
+    commands = [{ command = "ALL"; options = [ "NOPASSWD" ]; }];
+  }];
+
+  # ollama: ждать сеть при загрузке + перезапуск при падении
+  systemd.services.ollama = {
+    after = [ "network-online.target" ];
+    wants = [ "network-online.target" ];
+    serviceConfig = {
+      Restart = "on-failure";
+      RestartSec = "5s";
+    };
   };
 }

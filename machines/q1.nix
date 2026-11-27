@@ -118,6 +118,18 @@
         name = "prometheus-01";
         description = "vm";
       }
+      {
+        mac = "52:54:00:00:01:71";
+        ip = "192.168.1.113";
+        name = "platform-01";
+        description = "vm";
+      }
+      {
+        mac = "52:54:00:00:01:72";
+        ip = "192.168.1.114";
+        name = "pg-01";
+        description = "vm";
+      }
 
     ];
   };

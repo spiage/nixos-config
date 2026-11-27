@@ -130,4 +130,9 @@
   # networking.interfaces.eno1.useDHCP = lib.mkDefault true;
   # networking.interfaces.enp12s0.useDHCP = lib.mkDefault true;
   # networking.interfaces.enp8s0.useDHCP = lib.mkDefault true;
+
+  # Доступ группы libvirtd к пулу образов (для Terraform/OpenTofu)
+  systemd.tmpfiles.rules = [
+    "z /var/lib/libvirt/images 0775 root libvirtd - -"
+  ];
 }
