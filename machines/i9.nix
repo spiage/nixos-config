@@ -77,7 +77,7 @@
     nvidia = {
       modesetting.enable = true;
       powerManagement.enable = true;
-      open = true;
+      open = false; # proprietary-модуль: open+GSP 620.x вешает GPU под нагрузкой
 
       # package = config.boot.kernelPackages.nvidiaPackages.beta;
 
