@@ -263,11 +263,6 @@
     openFirewall = true;
   };
 
-  # sudo без пароля для spiage (автоматизация)
-  security.sudo.extraRules = [{
-    users = [ "spiage" ];
-    commands = [{ command = "ALL"; options = [ "NOPASSWD" ]; }];
-  }];
 
   # ollama: ждать сеть при загрузке + перезапуск при падении
   systemd.services.ollama = {

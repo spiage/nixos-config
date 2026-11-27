@@ -235,5 +235,11 @@ in
     8472 # k3s, flannel: required if using multi-node for inter-node networking
     4789 # VXLAN
   ];
+  # sudo без пароля для spiage (управление флотом через nixos-rebuild --target-host)
+  security.sudo.extraRules = [{
+    users = [ "spiage" ];
+    commands = [{ command = "ALL"; options = [ "NOPASSWD" ]; }];
+  }];
+
   system.stateVersion = "24.05"; # Did you read the comment?
 }
