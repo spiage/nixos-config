@@ -130,6 +130,12 @@
         name = "pg-01";
         description = "vm";
       }
+      {
+        mac = "52:54:00:00:01:73";
+        ip = "192.168.1.115";
+        name = "mail-01";
+        description = "vm";
+      }
 
     ];
   };
