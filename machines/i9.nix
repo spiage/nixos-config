@@ -77,7 +77,7 @@
     nvidia = {
       modesetting.enable = true;
       powerManagement.enable = true;
-      open = true;
+      open = false; # proprietary-модуль: open+GSP 620.x вешает GPU под нагрузкой
 
       # package = config.boot.kernelPackages.nvidiaPackages.beta;
 
@@ -100,10 +100,10 @@
   programs.nix-ld.enable = true;
 
   nix.settings = {
-    substituters = [
-      "https://nix-community.cachix.org"
-      "https://cache.nixos-cuda.org"
-    ];
+#    substituters = [
+#      "https://nix-community.cachix.org"
+#      "https://cache.nixos-cuda.org"
+#    ];
     trusted-public-keys = [
       "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
       "cache.nixos-cuda.org:74DUi4Ye579gUqzH4ziL9IyiJBlDpMRn9MBN8oNan9M="
@@ -154,10 +154,10 @@
     dive
     podman-compose
     distrobox
-    ollama
+    # ollama — пакет предоставляет services.ollama (с nvml-фиксом), дубль убран
     # (pkgs.gpufetch.override { cudaSupport = true; })
     nvtopPackages.nvidia
-#    gwe
+    gwe
     vulkan-tools
     zenith-nvidia
     nvitop
@@ -233,15 +233,15 @@
 
   services.ollama = {
     enable = true;
-    # package = pkgs.ollama.override { acceleration = "cuda"; });
-    # acceleration = "cuda";
-#        - The option definition `services.ollama.acceleration' in `/nix/store/q6cnki835li5hf95py9wi5zfx68mka21-source/machines/i9.nix' no longer has any effect; please remove it.
-#        Set `services.ollama.package` to one of `pkgs.ollama[,-vulkan,-rocm,-cuda,-cpu]` instead.
-    package = pkgs.ollama-cuda;
+    package = pkgs.ollama-cuda.overrideAttrs (old: {
+      # ollama 0.40.18 использует NVML, но nixpkgs не добавляет cuda_nvml_dev
+      buildInputs = (old.buildInputs or [ ]) ++ [ pkgs.cudaPackages.cuda_nvml_dev ];
+    });
     environmentVariables = {
       #     HIP_VISIBLE_DEVICES = "0,1";
       #     OLLAMA_LLM_LIBRARY = "cpu";
       OLLAMA_HOST = "http://192.168.1.201:11434";
+      OLLAMA_KEEP_ALIVE = "30m";
     };
     host = "192.168.1.201";
     openFirewall = true;
@@ -260,5 +260,16 @@
     };
     host = "192.168.1.201";
     openFirewall = true;
+  };
+
+
+  # ollama: ждать сеть при загрузке + перезапуск при падении
+  systemd.services.ollama = {
+    after = [ "network-online.target" ];
+    wants = [ "network-online.target" ];
+    serviceConfig = {
+      Restart = "on-failure";
+      RestartSec = "5s";
+    };
   };
 }

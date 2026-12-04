@@ -7,8 +7,8 @@
   # inputs.vscode-server.inputs.nixpkgs.follows = "nixpkgs";
   inputs.max-messenger.url = "github:spiage/max-messenger";
   inputs.max-messenger.inputs.nixpkgs.follows = "nixpkgs";
-  inputs.supernika.url = "path:/home/spiage/repos/spiage/supernika";
-  inputs.supernika.inputs.nixpkgs.follows = "nixpkgs";  
+#  inputs.supernika.url = "path:/home/spiage/repos/spiage/supernika";
+#  inputs.supernika.inputs.nixpkgs.follows = "nixpkgs";  
   # inputs.express-messenger.url = "github:spiage/express-messenger";
   # inputs.express-messenger.inputs.nixpkgs.follows = "nixpkgs";  
   inputs.shitty.url = "github:pg83/shitty";

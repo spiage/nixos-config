@@ -42,6 +42,8 @@ let
   vmHosts = [
     "192.168.1.111 gitlab-01 gitlab-01.${homeDomain}"
     "192.168.1.110 grafana-01 grafana-01.${homeDomain}"
+    "192.168.1.113 platform-01 platform-01.${homeDomain}"
+    "192.168.1.114 pg-01 pg-01.${homeDomain}"
   ];
 
 in
@@ -233,5 +235,11 @@ in
     8472 # k3s, flannel: required if using multi-node for inter-node networking
     4789 # VXLAN
   ];
+  # sudo без пароля для spiage (управление флотом через nixos-rebuild --target-host)
+  security.sudo.extraRules = [{
+    users = [ "spiage" ];
+    commands = [{ command = "ALL"; options = [ "NOPASSWD" ]; }];
+  }];
+
   system.stateVersion = "24.05"; # Did you read the comment?
 }
