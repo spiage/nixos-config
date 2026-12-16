@@ -59,6 +59,8 @@
       "preempt=full"
       "nowatchdog"
       "kernel.nmi_watchdog=0"
+      "nvme_core.default_ps_max_latency_us=0"                                                                                                                                                                      
+      "pcie_aspm=off"                                                                                                                                                                                              
     ];
     kernelModules = [
       "nvidia_uvm"

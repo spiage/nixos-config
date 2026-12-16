@@ -50,7 +50,7 @@
     pigz
 
     # Сетевые утилиты
-    bridge-utils
+#    bridge-utils #'bridge-utils' has been removed because 'brctl' is deprecated. Use 'ip' and 'bridge' from 'iproute2' instead.
     wget
     inetutils
     usbutils

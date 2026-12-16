@@ -196,7 +196,7 @@ in
 
     cloud-utils
 
-    bridge-utils
+#    bridge-utils #'bridge-utils' has been removed because 'brctl' is deprecated. Use 'ip' and 'bridge' from 'iproute2' instead.
     # hw-probe
     inxi
     # phoronix-test-suite     yasm     nasm cmake unzip x264 ## $phoronix-test-suite benchmark build-ffmpeg
