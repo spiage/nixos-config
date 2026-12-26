@@ -208,6 +208,7 @@ in
     rclone
     smartmontools
     nut
+    libguestfs
   ];
 
   networking.firewall.enable = false;
